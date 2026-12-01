@@ -1,9 +1,11 @@
 package tv.codely.mooc.enrollments.domain;
 
 import tv.codely.mooc.courses.domain.CourseId;
+import tv.codely.shared.domain.Service;
 
 import java.util.List;
 
+@Service
 public final class EnrollmentPolicy {
 
     public void ensureNotEnrolled(List<Enrollment> existing, String studentId, CourseId courseId) {

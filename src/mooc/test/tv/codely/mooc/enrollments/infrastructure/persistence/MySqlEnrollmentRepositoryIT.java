@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Transactional
-class MySqlEnrollmentRepositoryShould extends MoocContextInfrastructureTestCase {
+class MySqlEnrollmentRepositoryIT extends MoocContextInfrastructureTestCase {
 
     @Autowired
     private EnrollmentRepository repository;

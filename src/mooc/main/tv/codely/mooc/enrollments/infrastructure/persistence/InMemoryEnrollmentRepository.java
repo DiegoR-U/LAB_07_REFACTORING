@@ -6,7 +6,9 @@ import tv.codely.mooc.enrollments.domain.EnrollmentRepository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import tv.codely.shared.domain.Service;
 
+@Service
 public final class InMemoryEnrollmentRepository implements EnrollmentRepository {
     private final List<Enrollment> storage = new ArrayList<>();
 

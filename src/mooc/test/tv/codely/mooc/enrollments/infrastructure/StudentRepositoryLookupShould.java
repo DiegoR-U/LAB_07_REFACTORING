@@ -4,10 +4,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import tv.codely.mooc.students.domain.Student;
 import tv.codely.mooc.students.domain.StudentId;
+import tv.codely.mooc.students.domain.StudentIdMother;
 import tv.codely.mooc.students.domain.StudentRepository;
 
 import java.util.List;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -27,7 +27,7 @@ final class StudentRepositoryLookupShould {
 
     @Test
     void return_true_when_student_exists() {
-        String id = UUID.randomUUID().toString();
+        StudentId id = StudentIdMother.random();
         when(repository.searchAll()).thenReturn(List.of(studentWithId(id)));
 
         assertTrue(lookup.exists(id));
@@ -35,19 +35,19 @@ final class StudentRepositoryLookupShould {
 
     @Test
     void return_false_when_student_does_not_exist() {
-        when(repository.searchAll()).thenReturn(List.of(studentWithId(UUID.randomUUID().toString())));
+        when(repository.searchAll()).thenReturn(List.of(studentWithId(StudentIdMother.random())));
 
-        assertFalse(lookup.exists(UUID.randomUUID().toString()));
+        assertFalse(lookup.exists(StudentIdMother.random()));
     }
 
     @Test
     void return_false_when_there_are_no_students() {
         when(repository.searchAll()).thenReturn(List.of());
 
-        assertFalse(lookup.exists(UUID.randomUUID().toString()));
+        assertFalse(lookup.exists(StudentIdMother.random()));
     }
 
-    private Student studentWithId(String id) {
-        return new Student(new StudentId(id), "Ana", "Pérez", "ana@mail.com");
+    private Student studentWithId(StudentId id) {
+        return new Student(id, "Ana", "Pérez", "ana@mail.com");
     }
 }

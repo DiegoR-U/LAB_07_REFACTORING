@@ -7,7 +7,9 @@
     <class name="tv.codely.mooc.enrollments.domain.Enrollment" table="enrollments">
         <id name="id" column="id" type="string" length="36" access="field" />
 
-        <property name="studentId" column="student_id" type="string" access="field" />
+        <component name="studentId" class="tv.codely.mooc.students.domain.StudentId" access="field">
+            <property name="value" column="student_id" type="string" access="field" />
+        </component>
 
         <component name="courseId" class="tv.codely.mooc.courses.domain.CourseId" access="field">
             <property name="value" column="course_id" type="string" access="field" />

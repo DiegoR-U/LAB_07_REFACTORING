@@ -2,6 +2,7 @@ package tv.codely.mooc.enrollments.application.search;
 
 import tv.codely.mooc.enrollments.domain.Enrollment;
 import tv.codely.mooc.enrollments.domain.EnrollmentRepository;
+import tv.codely.mooc.students.domain.StudentId;
 import tv.codely.shared.domain.Service;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public final class SearchStudentEnrollments {
         this.repository = repository;
     }
 
-    public List<Enrollment> search(String studentId) {
+    public List<Enrollment> search(StudentId studentId) {
         return repository.searchByStudent(studentId);
     }
 }

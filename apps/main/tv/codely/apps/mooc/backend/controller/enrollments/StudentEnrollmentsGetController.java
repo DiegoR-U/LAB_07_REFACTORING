@@ -10,12 +10,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import tv.codely.mooc.enrollments.application.search.SearchStudentEnrollments;
+import tv.codely.mooc.enrollments.domain.Enrollment;
+import tv.codely.mooc.students.domain.StudentId;
 import tv.codely.shared.domain.DomainError;
 import tv.codely.shared.domain.bus.command.CommandBus;
 import tv.codely.shared.domain.bus.query.QueryBus;
 import tv.codely.shared.infrastructure.spring.ApiController;
-
-import tv.codely.mooc.enrollments.domain.Enrollment;
 
 @RestController
 public final class StudentEnrollmentsGetController extends ApiController {
@@ -33,7 +33,14 @@ public final class StudentEnrollmentsGetController extends ApiController {
 
     @GetMapping("/students/{id}/enrollments")
     public ResponseEntity<List<HashMap<String, String>>> index(@PathVariable String id) {
-        List<HashMap<String, String>> body = searcher.search(id).stream()
+        StudentId studentId;
+        try {
+            studentId = new StudentId(id);
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        List<HashMap<String, String>> body = searcher.search(studentId).stream()
             .map(this::toResponse)
             .toList();
 
@@ -43,7 +50,7 @@ public final class StudentEnrollmentsGetController extends ApiController {
     private HashMap<String, String> toResponse(Enrollment enrollment) {
         HashMap<String, String> response = new HashMap<>();
         response.put("id", enrollment.id());
-        response.put("studentId", enrollment.studentId());
+        response.put("studentId", enrollment.studentId().value());
         response.put("courseId", enrollment.courseId().value());
         return response;
     }

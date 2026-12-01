@@ -13,6 +13,7 @@ import tv.codely.mooc.courses.domain.CourseNotExist;
 import tv.codely.mooc.enrollments.application.enroll.EnrollStudent;
 import tv.codely.mooc.enrollments.domain.AlreadyEnrolled;
 import tv.codely.mooc.enrollments.domain.StudentNotExist;
+import tv.codely.mooc.students.domain.StudentId;
 import tv.codely.shared.domain.DomainError;
 import tv.codely.shared.domain.UuidGenerator;
 import tv.codely.shared.domain.bus.command.CommandBus;
@@ -41,7 +42,7 @@ public final class EnrollmentsPostController extends ApiController {
         try {
             enrollStudent.enroll(
                 uuidGenerator.generate(),
-                request.studentId(),
+                new StudentId(request.studentId()),
                 new CourseId(request.courseId())
             );
             return new ResponseEntity<>("Student enrolled successfully", HttpStatus.CREATED);
@@ -52,8 +53,8 @@ public final class EnrollmentsPostController extends ApiController {
         } catch (AlreadyEnrolled exception) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(exception.getMessage());
 
-        } catch (IllegalArgumentException exception) {
-            return ResponseEntity.badRequest().body(exception.getMessage());
+        } catch (IllegalArgumentException | NullPointerException exception) {
+            return ResponseEntity.badRequest().body("Invalid studentId or courseId");
         }
     }
 

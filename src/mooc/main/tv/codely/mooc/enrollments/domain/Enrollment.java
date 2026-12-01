@@ -13,6 +13,12 @@ public final class Enrollment {
         this.courseId  = requireNotNull(courseId, "courseId");
     }
 
+    private Enrollment() {
+        id        = null;
+        studentId = null;
+        courseId  = null;
+    }
+
     private static String requireNotBlank(String value, String field) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(field + " cannot be empty.");

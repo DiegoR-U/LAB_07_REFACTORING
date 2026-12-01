@@ -7,6 +7,8 @@ import tv.codely.mooc.MoocContextInfrastructureTestCase;
 import tv.codely.mooc.courses.domain.CourseIdMother;
 import tv.codely.mooc.enrollments.domain.Enrollment;
 import tv.codely.mooc.enrollments.domain.EnrollmentRepository;
+import tv.codely.mooc.students.domain.StudentId;
+import tv.codely.mooc.students.domain.StudentIdMother;
 
 import java.util.List;
 import java.util.UUID;
@@ -22,7 +24,7 @@ class MySqlEnrollmentRepositoryShould extends MoocContextInfrastructureTestCase 
 
     @Test
     void save_and_find_enrollments_of_a_student() {
-        String studentId = uuid();
+        StudentId studentId = StudentIdMother.random();
         Enrollment enrollment = new Enrollment(uuid(), studentId, CourseIdMother.random());
 
         repository.save(enrollment);
@@ -35,16 +37,16 @@ class MySqlEnrollmentRepositoryShould extends MoocContextInfrastructureTestCase 
 
     @Test
     void return_only_enrollments_of_that_student() {
-        String studentId = uuid();
+        StudentId studentId = StudentIdMother.random();
         repository.save(new Enrollment(uuid(), studentId, CourseIdMother.random()));
-        repository.save(new Enrollment(uuid(), uuid(), CourseIdMother.random()));
+        repository.save(new Enrollment(uuid(), StudentIdMother.random(), CourseIdMother.random()));
 
         assertEquals(1, repository.searchByStudent(studentId).size());
     }
 
     @Test
     void return_empty_list_for_unknown_student() {
-        assertTrue(repository.searchByStudent(uuid()).isEmpty());
+        assertTrue(repository.searchByStudent(StudentIdMother.random()).isEmpty());
     }
 
     private String uuid() {

@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import tv.codely.mooc.courses.domain.CourseIdMother;
 import tv.codely.mooc.enrollments.domain.Enrollment;
 import tv.codely.mooc.enrollments.domain.EnrollmentRepository;
+import tv.codely.mooc.students.domain.StudentId;
+import tv.codely.mooc.students.domain.StudentIdMother;
 
 import java.util.List;
 
@@ -15,7 +17,7 @@ import static org.mockito.Mockito.when;
 
 final class SearchStudentEnrollmentsShould {
 
-    private static final String STUDENT_ID = "s1";
+    private final StudentId studentId = StudentIdMother.random();
 
     private EnrollmentRepository     repository;
     private SearchStudentEnrollments searcher;
@@ -28,18 +30,16 @@ final class SearchStudentEnrollmentsShould {
 
     @Test
     void return_enrollments_of_the_student() {
-        Enrollment enrollment = new Enrollment("e1", STUDENT_ID, CourseIdMother.random());
-        when(repository.searchByStudent(STUDENT_ID)).thenReturn(List.of(enrollment));
+        Enrollment enrollment = new Enrollment("e1", studentId, CourseIdMother.random());
+        when(repository.searchByStudent(studentId)).thenReturn(List.of(enrollment));
 
-        List<Enrollment> result = searcher.search(STUDENT_ID);
-
-        assertEquals(List.of(enrollment), result);
+        assertEquals(List.of(enrollment), searcher.search(studentId));
     }
 
     @Test
     void return_empty_list_when_student_has_no_enrollments() {
-        when(repository.searchByStudent(STUDENT_ID)).thenReturn(List.of());
+        when(repository.searchByStudent(studentId)).thenReturn(List.of());
 
-        assertTrue(searcher.search(STUDENT_ID).isEmpty());
+        assertTrue(searcher.search(studentId).isEmpty());
     }
 }

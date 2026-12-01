@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.transaction.annotation.Transactional;
 import tv.codely.mooc.enrollments.domain.Enrollment;
 import tv.codely.mooc.enrollments.domain.EnrollmentRepository;
+import tv.codely.mooc.students.domain.StudentId;
 import tv.codely.shared.domain.Service;
 import tv.codely.shared.infrastructure.hibernate.HibernateRepository;
 
@@ -24,10 +25,10 @@ public class MySqlEnrollmentRepository extends HibernateRepository<Enrollment> i
     }
 
     @Override
-    public List<Enrollment> searchByStudent(String studentId) {
+    public List<Enrollment> searchByStudent(StudentId studentId) {
         return sessionFactory.getCurrentSession()
-            .createQuery("FROM Enrollment e WHERE e.studentId = :studentId", Enrollment.class)
-            .setParameter("studentId", studentId)
+            .createQuery("FROM Enrollment e WHERE e.studentId.value = :studentId", Enrollment.class)
+            .setParameter("studentId", studentId.value())
             .getResultList();
     }
 }

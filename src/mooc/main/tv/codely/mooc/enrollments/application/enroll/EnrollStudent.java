@@ -8,7 +8,9 @@ import tv.codely.mooc.enrollments.domain.EnrollmentPolicy;
 import tv.codely.mooc.enrollments.domain.EnrollmentRepository;
 import tv.codely.mooc.enrollments.domain.StudentLookup;
 import tv.codely.mooc.enrollments.domain.StudentNotExist;
+import tv.codely.shared.domain.Service;
 
+@Service
 public final class EnrollStudent {
     private final CourseRepository     courseRepository;
     private final StudentLookup        studentLookup;

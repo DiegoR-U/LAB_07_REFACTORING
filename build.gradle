@@ -10,6 +10,7 @@ buildscript {
 
 plugins {
     id "com.diffplug.spotless" version "6.22.0"
+    id "org.sonarqube" version "4.4.1.3373"
 }
 
 spotless {
@@ -194,5 +195,32 @@ configurations.configureEach {
             useVersion '4.25.0'
             because 'Mantener todos los módulos de Selenium en la misma versión'
         }
+    }
+}
+// Pruebas unitarias para CI: excluye integración, funcionales y Selenium (requieren MySQL/RabbitMQ/Elasticsearch/app levantada)
+allprojects {
+    tasks.withType(Test).configureEach {
+        if (rootProject.hasProperty('unit')) {
+            filter {
+                failOnNoMatchingTests = false
+                excludeTestsMatching '*MySql*'
+                excludeTestsMatching '*RabbitMq*'
+                excludeTestsMatching '*Elasticsearch*'
+                excludeTestsMatching '*InMemoryCacheBackoffice*'
+                excludeTestsMatching '*.functional.*'
+                excludeTestsMatching 'tv.codely.apps.backoffice.*'
+                excludeTestsMatching 'tv.codely.apps.mooc.backend.controller.courses.*'
+                excludeTestsMatching 'tv.codely.apps.mooc.backend.controller.courses_counter.*'
+                excludeTestsMatching 'tv.codely.apps.mooc.backend.controller.health_check.*'
+                excludeTestsMatching 'tv.codely.apps.mooc.backend.controller.notifications.*'
+            }
+        }
+    }
+}
+
+sonar {
+    properties {
+        property "sonar.projectKey", "lab07-refactoring"
+        property "sonar.projectName", "LAB_07_REFACTORING"
     }
 }
